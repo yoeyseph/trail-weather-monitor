@@ -5,10 +5,10 @@
 
 Steps, in order:
   1. tools/build_all.py      - every sketch compiled for both DEMO_MODE values
-  2. WeatherMonitor/test_mute.py - mute button, expiry and green LED rules
-  3. WeatherMonitor/test_rule.py - the combined build's two-rule alarm
-  4. WeatherMonitor/test_run.py  - logger and plotter dry run
-  5. WeatherMonitor/test_run.py --demo
+  2. Tests/test_mute.py - mute button, expiry and green LED rules
+  3. Tests/test_rule.py - the combined build's two-rule alarm
+  4. Tests/test_run.py  - logger and plotter dry run
+  5. Tests/test_run.py --demo
 
 Exit status is 0 only when every step passes. The compiles need arduino-cli;
 the script finds it in ARDUINO_CLI, then on PATH, then in the folder the
@@ -21,14 +21,14 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WEATHER = os.path.join(ROOT, "WeatherMonitor")
+TESTS = os.path.join(ROOT, "Tests")
 
 STEPS = [
     ("compiles", [sys.executable, "tools/build_all.py"], ROOT),
-    ("mute and green-LED tests", [sys.executable, "test_mute.py"], WEATHER),
-    ("combined storm-rule tests", [sys.executable, "test_rule.py"], WEATHER),
-    ("logger and plotter dry run", [sys.executable, "test_run.py"], WEATHER),
-    ("logger and plotter demo run", [sys.executable, "test_run.py", "--demo"], WEATHER),
+    ("mute and green-LED tests", [sys.executable, "test_mute.py"], TESTS),
+    ("combined storm-rule tests", [sys.executable, "test_rule.py"], TESTS),
+    ("logger and plotter dry run", [sys.executable, "test_run.py"], TESTS),
+    ("logger and plotter demo run", [sys.executable, "test_run.py", "--demo"], TESTS),
 ]
 
 IDE_CLI = [

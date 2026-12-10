@@ -23,6 +23,9 @@ checkout, tell me which step and paste the last lines.
 5. Run `python tools/check_all.py` and make sure your new build is in the
    table with exit 0.
 
+The tests live in `Tests/`. If your change touches the alarm, the mute button
+or the CSV rows, add a case there so the next person can check it too.
+
 Keep the sketch's CSV output the same shape (five fields, or six with the
 rate) so the laptop scripts keep working.
 

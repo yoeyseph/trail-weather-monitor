@@ -149,11 +149,14 @@ mute and green-LED tests, runs the combined-rule tests, and does both logger
 and plotter dry runs. It exits 0 only when all of them pass. It needs
 `arduino-cli`; set `ARDUINO_CLI` if it is not on your PATH.
 
+The tests live in `Tests/`. They need no board and no extra Python package,
+and the dry runs write their CSV and PNG into that folder.
+
 You can also run one piece on its own:
 
 ```
 python tools/build_all.py
-cd WeatherMonitor
+cd Tests
 python test_mute.py
 python test_rule.py
 python test_run.py --demo

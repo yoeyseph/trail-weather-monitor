@@ -39,15 +39,18 @@ alarm was really on.
 
 ## Tests, no hardware
 
+The tests for these scripts live in the `Tests/` folder at the top of the
+repo. They import the scripts from here, so run them from anywhere:
+
 ```
-python test_run.py          # full dry run of the logger and plotter
-python test_run.py --demo   # same, with DEMO_MODE 1 sample timing
-python test_mute.py         # mute button, expiry and green LED rules
-python test_rule.py         # combined build's two-rule alarm
+python Tests/test_run.py          # full dry run of the logger and plotter
+python Tests/test_run.py --demo   # same, with DEMO_MODE 1 sample timing
+python Tests/test_mute.py         # mute button, expiry and green LED rules
+python Tests/test_rule.py         # combined build's two-rule alarm
 ```
 
-The dry run writes `test_weather_log.csv` and `test_pressure_graph.png`, which
-are ignored by git.
+The dry run writes `test_weather_log.csv` and `test_pressure_graph.png` into
+`Tests/`, which are ignored by git.
 
 ## Files
 
@@ -55,6 +58,4 @@ are ignored by git.
 |---|---|
 | `log_weather.py` | serial to CSV logger |
 | `plot_weather.py` | CSV to graph |
-| `test_mute.py` | mute button, expiry and green LED rules |
-| `test_rule.py` | the combined build's alarm, and both CSV widths |
-| `test_run.py` | dry run of the logger and plotter, no board |
+| `../Tests/` | mute and alarm tests, plus the logger and plotter dry run |

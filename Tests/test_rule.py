@@ -19,6 +19,14 @@ Rules under test
     five-column row the older builds still send
 """
 
+import os
+import sys
+
+# The logger lives with the scripts it belongs to, so point Python at it.
+WEATHER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       "WeatherMonitor")
+sys.path.insert(0, WEATHER)
+
 import log_weather
 
 SAMPLE_MIN = 5              # the real sample interval

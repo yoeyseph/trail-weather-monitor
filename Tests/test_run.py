@@ -9,14 +9,21 @@ import csv
 import os
 import sys
 
+# The logger and the plotter live with the scripts they belong to.
+WEATHER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       "WeatherMonitor")
+sys.path.insert(0, WEATHER)
+
 import log_weather
 import plot_weather
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 READINGS = 80
 SAMPLE_MS = 300000          # 5 minutes, the sketch's real interval
 START_HPA = 1013.2
-CSV_PATH = "test_weather_log.csv"
-IMAGE_PATH = "test_pressure_graph.png"
+CSV_PATH = os.path.join(HERE, "test_weather_log.csv")
+IMAGE_PATH = os.path.join(HERE, "test_pressure_graph.png")
 
 # The sketch's DEMO_MODE 1 branch: 3 second samples, pressure falls 0.10 hPa
 # per sample for 45 samples, then climbs 0.15 hPa per sample.
@@ -93,9 +100,6 @@ def main():
         "--demo", action="store_true",
         help="mirror DEMO_MODE 1: 3 second samples, fast fake pressure fall")
     args = parser.parse_args()
-
-    if not os.path.isfile("log_weather.py") or not os.path.isfile("plot_weather.py"):
-        sys.exit("Run this from the WeatherMonitor folder so it can find both scripts.")
 
     readings = DEMO_READINGS if args.demo else READINGS
     sample_ms = DEMO_SAMPLE_MS if args.demo else SAMPLE_MS
