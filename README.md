@@ -4,7 +4,8 @@ An Arduino barometer that watches the pressure while you are out, shows the
 reading on an LCD, raises a visual storm alarm when the pressure falls fast,
 and sends every reading to a laptop as CSV over USB.
 
-![wiring](https://img.shields.io/badge/board-Arduino%20Uno%20%2F%20Nano-blue)
+[![build](https://github.com/yoeyseph/trail-weather-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/yoeyseph/trail-weather-monitor/actions/workflows/ci.yml)
+![board](https://img.shields.io/badge/board-Arduino%20Uno%20%2F%20Nano-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 The alarm runs on the board, so it keeps working when the laptop is in your

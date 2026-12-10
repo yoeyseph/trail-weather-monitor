@@ -1,0 +1,35 @@
+name: Build and test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: Install the AVR core
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+
+      - name: Install the libraries
+        run: |
+          arduino-cli lib install LiquidCrystal
+          arduino-cli lib install "Adafruit BMP085 Unified"
+          arduino-cli lib install "LiquidCrystal I2C"
+
+      - name: Install the host test requirements
+        run: pip install matplotlib
+
+      - name: Compile every sketch and run the tests
+        run: python tools/check_all.py
