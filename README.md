@@ -150,7 +150,9 @@ and plotter dry runs. It exits 0 only when all of them pass. It needs
 `arduino-cli`; set `ARDUINO_CLI` if it is not on your PATH.
 
 The tests live in `Tests/`. They need no board and no extra Python package,
-and the dry runs write their CSV and PNG into that folder.
+and the dry runs write their CSV and PNG into that folder. See
+[Tests/README.md](Tests/README.md) for what each test checks and how to run
+one on its own.
 
 You can also run one piece on its own:
 
