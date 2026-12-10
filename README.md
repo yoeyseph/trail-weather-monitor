@@ -192,3 +192,4 @@ display, or an MKR/Nano 33 with a different pressure sensor.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+- The build and tests also run on every pull request.
