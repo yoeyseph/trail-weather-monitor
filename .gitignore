@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# Host output from the logger and the test runs
+weather_log.csv
+pressure_graph.png
+test_weather_log.csv
+test_pressure_graph.png
+
+# Build output
+build/
+.pio/
+*.hex
+*.elf
+*.bin
+*.map
+*.o
+*.d
+*.a
+
+# Editors and OS cruft
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
